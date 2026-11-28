@@ -481,7 +481,7 @@ final class GameSceneController: NSObject, SCNSceneRendererDelegate {
                 let chosenPanel = chooseLeft ? gate.leftPanelNode : gate.rightPanelNode
                 let otherPanel = chooseLeft ? gate.rightPanelNode : gate.leftPanelNode
                 chosenPanel.runAction(.sequence([.scale(to: 1.25, duration: 0.08), .fadeOut(duration: 0.12)]))
-                otherPanel.runAction(.fadeAlpha(to: 0.22, duration: 0.18))
+                otherPanel.runAction(.fadeOpacity(to: 0.22, duration: 0.18))
 
                 VFXFactory.spawnGateBurst(
                     in: worldRoot,
