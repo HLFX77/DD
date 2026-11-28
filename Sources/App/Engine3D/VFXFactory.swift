@@ -103,7 +103,7 @@ enum VFXFactory {
             sys.particleVelocity = 9.0
             sys.particleVelocityVariation = 4.0
             sys.spreadingAngle = 90
-            sys.emissionDirection = SCNVector3(0, 1, 0)
+            sys.emittingDirection = SCNVector3(0, 1, 0)   // ← corrigé
             sys.particleColor = col
             sys.isAffectedByGravity = true
             sys.acceleration = SCNVector3(0, -7, 0)
