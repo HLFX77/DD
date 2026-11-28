@@ -1,0 +1,91 @@
+name: HLFxMasters
+options:
+  bundleIdPrefix: com.hlfx
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+    SUPPORTS_MACCATALYST: false
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  HLFxCore:
+    type: library.static
+    platform: iOS
+    sources:
+      - path: Sources/Core
+    settings:
+      base:
+        PRODUCT_NAME: HLFxCore
+        PRODUCT_MODULE_NAME: HLFxCore
+        DEFINES_MODULE: true
+        SKIP_INSTALL: true
+
+  HLFxMasters:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/App
+      - path: Resources/Models
+        buildPhase: resources
+        type: folder
+      - path: Resources/Textures
+        buildPhase: resources
+        type: folder
+      - path: Resources/Audio
+        buildPhase: resources
+        type: folder
+    entitlements:
+      path: Sources/App/HLFxMasters.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hlfx.masters
+        PRODUCT_NAME: HLFxMasters
+        INFOPLIST_FILE: Sources/App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        ENABLE_BITCODE: "NO"
+        DEAD_CODE_STRIPPING: "YES"
+        SWIFT_OPTIMIZATION_LEVEL: "-O"
+    config:
+      Debug:
+        SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+    dependencies:
+      - target: HLFxCore
+
+  HLFxMastersTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/HLFxMastersTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hlfx.masters.tests
+        GENERATE_INFOPLIST_FILE: true
+    dependencies:
+      - target: HLFxCore
+
+schemes:
+  HLFxMasters:
+    build:
+      targets:
+        HLFxCore: all
+        HLFxMasters: all
+        HLFxMastersTests: [test]
+    test:
+      config: Debug
+      targets:
+        - name: HLFxMastersTests
+          parallelizable: false
